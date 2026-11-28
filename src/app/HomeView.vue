@@ -1,125 +1,82 @@
-<script setup lang="ts">
-import { computed, ref } from 'vue'
+﻿<script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '../shared/AppIcon.vue'
+import { akunSesi } from '../shared/session'
+import { modules } from './modules'
 
-const statusTones = {
-  Selesai: 'success',
-  'Dalam perjalanan': 'info',
-  Terjadwal: 'warning',
-} as const
+const aset = import.meta.env.BASE_URL
 
-type JadwalDistribusi = {
-  waktu: string
-  sekolah: string
-  menu: string
-  porsi: number
-  status: keyof typeof statusTones
-}
+const aksesCepat = computed(() => {
+  const role = akunSesi.value?.role
+  if (!role) return []
 
-const menuHariIni = 'Nasi, ayam, dan sayur'
-const jadwal: JadwalDistribusi[] = [
-  { waktu: '07.00', sekolah: 'SDN Cempaka 01', menu: menuHariIni, porsi: 320, status: 'Selesai' },
-  { waktu: '07.45', sekolah: 'SDN Melati 02', menu: menuHariIni, porsi: 280, status: 'Dalam perjalanan' },
-  { waktu: '08.15', sekolah: 'SMPN Harapan', menu: menuHariIni, porsi: 415, status: 'Terjadwal' },
-  { waktu: '09.00', sekolah: 'SDN Tunas Bangsa', menu: menuHariIni, porsi: 245, status: 'Terjadwal' },
-]
-
-const formatNumber = new Intl.NumberFormat('id-ID').format
-const porsiTerjadwal = jadwal.reduce((total, row) => total + row.porsi, 0)
-const pengirimanBerjalan = jadwal.filter((row) => row.status === 'Dalam perjalanan').length
-
-const metrics = [
-  { label: 'Menu hari ini', value: menuHariIni, icon: 'i-lucide-utensils', accent: 'bg-bgn-sky/45' },
-  { label: 'Porsi terjadwal', value: formatNumber(porsiTerjadwal), icon: 'i-lucide-clipboard-list', accent: 'bg-bgn-green/30' },
-  { label: 'Pengiriman berjalan', value: formatNumber(pengirimanBerjalan), icon: 'i-lucide-truck', accent: 'bg-bgn-sky/45' },
-  { label: 'Stok menipis', value: '2 bahan', icon: 'i-lucide-package', accent: 'bg-bgn-gold/35' },
-] as const
-
-const columns = ['Jam (WIB)', 'Sekolah', 'Menu', 'Porsi', 'Status']
-
-const search = ref('')
-const filteredJadwal = computed(() => {
-  const query = search.value.trim().toLocaleLowerCase('id-ID')
-  return jadwal.filter(({ sekolah, menu }) =>
-    sekolah.toLocaleLowerCase('id-ID').includes(query)
-    || menu.toLocaleLowerCase('id-ID').includes(query),
-  )
+  return modules.filter((modul) => modul.menu.some((item) => item.roles.includes(role)))
 })
 </script>
 
 <template>
-  <div class="space-y-6">
-    <section class="rounded-2xl bg-simbg-primary p-6 text-white sm:p-8" aria-labelledby="operasional-title">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <h1 id="operasional-title" class="text-3xl sm:text-4xl">Ringkasan Operasional SPPG</h1>
-        <span class="simbg-badge" data-tone="brand">Data contoh</span>
-      </div>
-    </section>
-
-    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan hari ini">
-      <div v-for="metric in metrics" :key="metric.label" class="simbg-card flex items-start gap-3 p-4 sm:p-5">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl text-bgn-navy" :class="metric.accent">
-          <AppIcon :name="metric.icon" class="size-5" />
-        </span>
-        <div class="min-w-0">
-          <p class="text-sm text-simbg-muted">{{ metric.label }}</p>
-          <p class="mt-1 text-lg font-semibold text-bgn-navy">{{ metric.value }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="simbg-card" aria-labelledby="jadwal-title">
-      <div class="simbg-card-header flex flex-wrap items-center justify-between gap-3">
+  <div class="w-full space-y-8">
+    <section
+      aria-labelledby="judul-beranda"
+      class="relative isolate overflow-hidden rounded-xl border border-bgn-navy bg-bgn-navy text-white"
+    >
+      <img :src="aset + 'PATTERN4_WHITE.png'" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-16 -left-12 -z-10 w-[34rem] max-w-none opacity-[0.07]" />
+      <div class="grid items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:px-14 xl:py-16">
         <div>
-          <h2 id="jadwal-title" class="text-lg font-semibold text-bgn-navy">Jadwal Distribusi Hari Ini</h2>
-          <p class="mt-1 text-sm text-simbg-muted" aria-live="polite">{{ filteredJadwal.length }} jadwal</p>
-        </div>
-        <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div class="relative w-full sm:w-56">
-            <AppIcon name="i-lucide-search" class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-slate-400" />
-            <input
-              v-model="search"
-              type="search"
-              aria-label="Cari sekolah atau menu"
-              placeholder="Cari sekolah atau menu"
-              class="simbg-input pl-8"
-            />
+          <div class="mb-6 flex items-center gap-3">
+            <img :src="aset + 'logo-bgn.png'" alt="" width="44" height="44" class="size-11 shrink-0 object-contain" />
+            <span class="text-sm font-medium text-bgn-sky">Badan Gizi Nasional</span>
           </div>
-          <RouterLink to="/mbg3" class="simbg-button">
-            Buka Distribusi
+          <h1 id="judul-beranda" class="max-w-xl text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-5xl xl:text-6xl">
+            Sistem Informasi Makan Bergizi Gratis
+          </h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-200">
+            Kelola operasional MBG, dari perencanaan menu dan pendataan sekolah hingga distribusi porsi, persediaan, dan tagihan.
+          </p>
+          <a v-if="akunSesi && aksesCepat.length" href="#akses-cepat" class="simbg-button mt-7 bg-bgn-sky px-4 py-2.5 text-bgn-navy hover:bg-white focus-visible:outline-white">
+            Buka Akses Cepat
+            <AppIcon name="i-lucide-chevron-down" class="size-4" />
+          </a>
+          <RouterLink v-else-if="!akunSesi" :to="{ name: 'login' }" class="simbg-button mt-7 bg-bgn-sky px-4 py-2.5 text-bgn-navy hover:bg-white focus-visible:outline-white">
+            Masuk ke SIMBG
             <AppIcon name="i-lucide-arrow-right" class="size-4" />
           </RouterLink>
         </div>
-      </div>
 
-      <div class="simbg-table-wrap">
-        <table aria-labelledby="jadwal-title" class="simbg-table">
-          <thead>
-            <tr>
-              <th v-for="column in columns" :key="column" scope="col">
-                {{ column }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in filteredJadwal" :key="row.sekolah">
-              <td>{{ row.waktu }}</td>
-              <td>{{ row.sekolah }}</td>
-              <td>{{ row.menu }}</td>
-              <td>{{ formatNumber(row.porsi) }}</td>
-              <td>
-                <span class="simbg-badge" :data-tone="statusTones[row.status]">
-                  {{ row.status }}
-                </span>
-              </td>
-            </tr>
-            <tr v-if="!filteredJadwal.length">
-              <td :colspan="columns.length" class="simbg-table-empty">Jadwal tidak ditemukan.</td>
-            </tr>
-          </tbody>
-        </table>
+        <figure class="overflow-hidden rounded-lg bg-bgn-sky/15 ring ring-white/20">
+          <img
+            :src="aset + 'menu_makan_begizi_gratis-rx9X_large.jpg'"
+            alt="Paket makan bergizi dalam wadah saji yang tersusun untuk distribusi"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            class="aspect-video w-full object-cover lg:aspect-[4/3]"
+          />
+          <figcaption class="px-4 py-3 text-xs text-bgn-sky">Penyiapan porsi Makan Bergizi Gratis</figcaption>
+        </figure>
       </div>
+    </section>
+
+    <section v-if="akunSesi && aksesCepat.length" class="scroll-mt-6" aria-labelledby="akses-cepat">
+      <header class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="akses-cepat" class="text-xl font-semibold text-simbg-primary">Akses Cepat</h2>
+        <p class="text-sm text-simbg-muted">{{ akunSesi.nama }} ? {{ akunSesi.roleLabel }}</p>
+      </header>
+      <ul class="simbg-card grid gap-px bg-simbg-border sm:grid-cols-2 xl:grid-cols-3">
+        <li v-for="item in aksesCepat" :key="item.path" class="min-w-0">
+          <RouterLink
+            :to="item.path"
+            class="flex h-full min-h-18 items-center gap-3 bg-simbg-surface px-4 py-4 hover:bg-simbg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-simbg-primary sm:px-6"
+          >
+            <AppIcon :name="item.icon" class="size-5 shrink-0 text-simbg-primary" />
+            <span class="min-w-0 flex-1 text-sm font-semibold text-simbg-primary">
+              {{ item.path === '/profile' ? 'Profil' : item.title }}
+            </span>
+            <AppIcon name="i-lucide-arrow-right" class="size-4 shrink-0 text-simbg-muted" />
+          </RouterLink>
+        </li>
+      </ul>
     </section>
   </div>
 </template>

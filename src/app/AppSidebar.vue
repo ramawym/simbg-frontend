@@ -9,6 +9,7 @@ import { modules } from './modules'
 const props = defineProps<{ activePath: string }>()
 const emit = defineEmits<{ navigate: [] }>()
 const route = useRoute()
+const aset = import.meta.env.BASE_URL
 const router = useRouter()
 const sidebarId = useId()
 const expandedPath = ref<string | null>(props.activePath)
@@ -59,9 +60,7 @@ function keluar() {
         class="flex items-center gap-3 rounded-md text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bgn-gold"
         @click="emit('navigate')"
       >
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-bgn-gold text-bgn-navy">
-          <AppIcon name="i-lucide-utensils" class="size-5" />
-        </span>
+        <img :src="aset + 'logo-bgn.png'" alt="" width="40" height="40" class="size-10 shrink-0 object-contain" />
         <span>
           <span class="block text-base font-semibold">SIMBG A02</span>
           <span class="block text-xs text-bgn-sky">Makan Bergizi Gratis</span>
@@ -102,12 +101,12 @@ function keluar() {
           >
             <RouterLink
               :to="group.path"
-              class="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-bgn-gold"
+              class="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 rounded-md px-3 text-sm font-medium hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-bgn-gold"
               @click="bukaBeranda(group.path)"
             >
               <AppIcon :name="group.icon" class="size-5 shrink-0" />
-              <span class="min-w-0 flex-1 truncate">{{ group.title }}</span>
-              <span class="shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-semibold ring ring-current/25">
+              <span class="min-w-0 flex-1 py-2 leading-snug">{{ group.title }}</span>
+              <span class="shrink-0 text-xs font-normal text-bgn-sky/75">
                 {{ group.label }}
               </span>
             </RouterLink>
