@@ -3,7 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Chart from 'chart.js/auto'
 import { berandaService, jadwalService, pengirimanService } from '../services/api'
 import AppIcon from '../../../shared/AppIcon.vue'
-import type { IconName } from '../../../shared/icon-names'
 import { akunSesi, rolesLaporan } from '../services/session'
 import { useAutoDismiss } from '../composables/useAutoDismiss'
 const summary = ref<any>(),
@@ -161,8 +160,6 @@ const left = (p: any) => Math.ceil((new Date(p.batasWaktuTiba).getTime() - now.v
 const cards = computed(() => ([
   {
     label: 'Jadwal hari ini',
-    icon: 'i-lucide-clipboard-list',
-    accent: 'bg-bgn-sky/45',
     value:
       summary.value?.jadwalHariIni ??
       jadwal.value.filter((x) => x.tanggalDistribusi === today && x.status !== 'Dibatalkan').length,
@@ -170,41 +167,33 @@ const cards = computed(() => ([
   },
   {
     label: 'Dalam perjalanan',
-    icon: 'i-lucide-truck',
-    accent: 'bg-bgn-sky/45',
     to: '/mbg3/pengiriman/antrian-konfirmasi',
     value: summary.value?.dalamPerjalanan ?? queue.value.length,
     note: 'menunggu konfirmasi',
   },
   {
     label: 'Keberhasilan bulan ini',
-    icon: 'i-lucide-layout-dashboard',
-    accent: 'bg-bgn-green/35',
     value: `${Math.round(summary.value?.successRateBulanIni ?? successRate())}%`,
     note: `${currentMonth().filter((p) => ['Diterima', 'Diterima Sebagian'].includes(p.status)).length} pengiriman berhasil`,
   },
   {
     label: 'Kedaluwarsa / Gagal',
-    icon: 'i-lucide-package',
-    accent: 'bg-bgn-gold/35',
     value: summary.value?.kedaluwarsaDanGagalBulanIni ?? currentMonth().filter((p) => ['Kedaluwarsa', 'Gagal'].includes(p.status)).length,
     note: 'bulan ini',
   },
   {
     label: 'Porsi terbuang',
-    icon: 'i-lucide-utensils',
-    accent: 'bg-bgn-gold/35',
     value: Number(summary.value?.totalPorsiTerbuangBulanIni ?? wasted()).toLocaleString('id-ID'),
     note: 'akumulasi porsi',
   },
-] satisfies { label: string; icon: IconName; accent: string; value: string | number; note: string; to?: string }[])
+] satisfies { label: string; value: string | number; note: string; to?: string }[])
   .filter((card) => !operator.value || !card.to))
 </script>
 <template>
   <div class="space-y-6">
-    <section class="rounded-2xl bg-simbg-primary p-6 text-white sm:p-8">
-      <h1 class="text-3xl sm:text-4xl">Ringkasan Distribusi Porsi</h1>
-    </section>
+    <header class="border-b border-simbg-border pb-5">
+      <h1 class="text-simbg-primary">Ringkasan Distribusi Porsi</h1>
+    </header>
     <div
       v-if="error"
       class="simbg-alert flex flex-wrap items-center justify-between gap-3"
@@ -219,27 +208,20 @@ const cards = computed(() => ([
     </p>
     <template v-else>
       <section
-        class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5"
+        class="simbg-card grid gap-px bg-simbg-border sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5"
         aria-label="Ringkasan distribusi"
       >
-        <article v-for="card in cards" :key="card.label" class="simbg-card min-w-0 p-4">
-          <div class="flex items-center gap-3">
-            <span
-              class="grid size-9 shrink-0 place-items-center rounded-lg text-simbg-primary"
-              :class="card.accent"
-            >
-              <AppIcon :name="card.icon" class="size-4" />
-            </span>
-            <RouterLink
-              v-if="card.to"
-              :to="card.to"
-              class="text-sm font-medium text-simbg-primary hover:underline"
-            >
-              {{ card.label }}
-            </RouterLink>
-            <p v-else class="text-sm font-medium text-simbg-muted">{{ card.label }}</p>
-          </div>
-          <p class="mt-4 text-2xl font-semibold tracking-tight text-simbg-primary tabular-nums">
+        <article v-for="card in cards" :key="card.label" class="min-w-0 bg-simbg-surface p-4">
+          <RouterLink
+            v-if="card.to"
+            :to="card.to"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-simbg-primary hover:underline"
+          >
+            {{ card.label }}
+            <AppIcon name="i-lucide-arrow-right" class="size-3.5 shrink-0" />
+          </RouterLink>
+          <p v-else class="text-sm font-medium text-simbg-muted">{{ card.label }}</p>
+          <p class="mt-2 text-2xl font-semibold tracking-tight text-simbg-primary tabular-nums">
             {{ card.value }}
           </p>
           <p class="mt-1 text-xs text-simbg-muted">{{ card.note }}</p>

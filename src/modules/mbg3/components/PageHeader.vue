@@ -6,9 +6,9 @@ defineProps<{ title: string; subtitle?: string; actionLabel?: string; backTo?: s
 defineEmits<{ action: [] }>()
 </script>
 <template>
-  <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <header class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-simbg-border pb-4">
     <div class="min-w-0">
-      <RouterLink v-if="backTo" :to="backTo" class="simbg-button mb-3" data-variant="secondary">
+      <RouterLink v-if="backTo" :to="backTo" class="simbg-button mb-2 -ms-2.5" data-variant="ghost">
         <AppIcon name="i-lucide-arrow-right" class="size-4 rotate-180" />
         Kembali
       </RouterLink>

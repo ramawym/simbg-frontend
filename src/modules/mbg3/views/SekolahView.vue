@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatWaktu } from '../formatWaktu'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { referensiService, sekolahService, type PenugasanSekolah } from '../services/api'
@@ -55,10 +56,7 @@ function displayField(key: string) {
   const value = detail.value?.[key]
   if (key === 'dapurId')
     return detail.value?.namaDapur || detail.value?.dapur?.namaDapur || value || '—'
-  if (['createdAt', 'updatedAt'].includes(key) && value) {
-    const date = new Date(value)
-    return Number.isNaN(date.getTime()) ? value : date.toLocaleString('id-ID')
-  }
+  if (key === 'createdAt' || key === 'updatedAt') return formatWaktu(value)
   return value ?? '—'
 }
 const list = computed(() =>
@@ -371,7 +369,7 @@ async function sinkron() {
             <td>{{ r.kebutuhanPorsiHarian }}</td>
             <td><StatusBadge :status="r.status" /></td>
             <td>
-              <RouterLink class="font-semibold text-simbg-primary" :to="`/mbg3/sekolah/${r.id}`">
+              <RouterLink class="simbg-button" data-variant="secondary" :to="`/mbg3/sekolah/${r.id}`">
                 Detail
               </RouterLink>
             </td>

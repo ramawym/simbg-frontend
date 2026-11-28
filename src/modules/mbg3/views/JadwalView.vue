@@ -392,7 +392,7 @@ const dapatLihatLaporan = computed(() => rolesLaporan.some(role => role === akun
                 </RouterLink>
                 <RouterLink
                   v-else-if="alokasiPerSekolah.has(row.id)"
-                  class="text-simbg-primary"
+                  class="simbg-button" data-variant="secondary"
                   :to="`/mbg3/pengiriman/${alokasiPerSekolah.get(row.id).id}`"
                 >
                   Detail
@@ -568,7 +568,7 @@ const dapatLihatLaporan = computed(() => rolesLaporan.some(role => role === akun
               <td><StatusBadge :status="r.status" /></td>
               <td>
                 <RouterLink
-                  class="font-semibold text-simbg-primary"
+                  class="simbg-button" data-variant="secondary"
                   :to="`/mbg3/jadwal/${r.id}`"
                   :data-detail="`/mbg3/jadwal/${r.id}`"
                 >
@@ -590,7 +590,7 @@ const dapatLihatLaporan = computed(() => rolesLaporan.some(role => role === akun
     data-scroll-theme="dark"
   >
     <div
-      class="simbg-card w-full max-w-lg p-4 shadow-xl sm:p-6"
+      class="simbg-card w-full max-w-lg p-4 shadow-lg sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="konfirmasi-jadwal"
@@ -605,7 +605,7 @@ const dapatLihatLaporan = computed(() => rolesLaporan.some(role => role === akun
         Alokasi dibuat untuk sekolah aktif yang belum mendapat alokasi. Backend akan memvalidasi ketersediaan
         porsi.
       </p>
-      <div class="mt-5 flex justify-end gap-2">
+      <div class="mt-5 flex flex-wrap justify-end gap-2 border-t border-simbg-border pt-4">
         <button class="simbg-button" data-variant="secondary" @click="modal = ''">Batal</button>
         <button class="simbg-button" :disabled="loading" @click="act(modal)">
           {{ modal === 'final' ? 'Ya, Finalisasi' : 'Generate Alokasi' }}

@@ -79,7 +79,7 @@ async function submit() {
     data-scroll-theme="dark"
   >
     <div
-      class="simbg-card w-full max-w-md p-4 shadow-xl sm:p-6"
+      class="simbg-card w-full max-w-lg p-4 shadow-lg sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="konfirmasi-pembatalan-jadwal"
@@ -94,7 +94,7 @@ async function submit() {
         <b>Alasan:</b>
         {{ reason }}
       </p>
-      <div class="mt-5 flex justify-end gap-2">
+      <div class="mt-5 flex flex-wrap justify-end gap-2 border-t border-simbg-border pt-4">
         <button class="simbg-button" data-variant="secondary" @click="confirm = false">Batal</button>
         <button class="simbg-button" data-variant="danger" :disabled="loading" @click="submit">
           Ya, Batalkan Jadwal

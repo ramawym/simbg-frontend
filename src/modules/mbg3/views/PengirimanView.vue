@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatWaktu } from '../formatWaktu'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { jadwalService, pengirimanService, sekolahService, referensiService } from '../services/api'
@@ -462,11 +463,11 @@ function downloadLetter() {
             </td>
             <td>{{ r.namaDapur || r.dapur?.namaDapur || r.dapur || '—' }}</td>
             <td>{{ r.namaKurir || r.kurir?.nama || r.kurir || '—' }}</td>
-            <td>{{ r.waktuBerangkat || '—' }}</td>
-            <td>{{ r.batasWaktuTiba || '—' }}</td>
+            <td class="tabular-nums">{{ formatWaktu(r.waktuBerangkat) }}</td>
+            <td class="tabular-nums">{{ formatWaktu(r.batasWaktuTiba) }}</td>
             <td>{{ remainingLabel(r) }}</td>
             <td class="space-y-1">
-              <RouterLink class="block font-semibold text-simbg-primary" :to="'/mbg3/pengiriman/' + r.id">
+              <RouterLink class="simbg-button" data-variant="secondary" :to="'/mbg3/pengiriman/' + r.id">
                 Detail
               </RouterLink>
               <RouterLink
@@ -597,7 +598,7 @@ function downloadLetter() {
               <td><StatusBadge :status="r.status" /></td>
               <td>
                 <RouterLink
-                  class="font-semibold text-simbg-primary"
+                  class="simbg-button" data-variant="secondary"
                   :to="`/mbg3/pengiriman/${r.id}`"
                   :data-detail="`/mbg3/pengiriman/${r.id}`"
                 >
@@ -622,7 +623,7 @@ function downloadLetter() {
     data-scroll-theme="dark"
   >
     <div
-      class="simbg-card w-full max-w-md p-4 shadow-xl sm:p-6"
+      class="simbg-card w-full max-w-lg p-4 shadow-lg sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="batalkan-alokasi"
@@ -632,7 +633,7 @@ function downloadLetter() {
         {{ detail?.jumlahPorsiDikirim }} porsi akan dikembalikan ke sisa jadwal
         {{ detail?.jadwalId || detail?.jadwal?.id }}.
       </p>
-      <div class="mt-5 flex justify-end gap-2">
+      <div class="mt-5 flex flex-wrap justify-end gap-2 border-t border-simbg-border pt-4">
         <button class="simbg-button" data-variant="secondary" @click="cancelOpen = false">Batal</button>
         <button class="simbg-button" data-variant="danger" :disabled="loading" @click="cancelAllocation">
           Ya, Batalkan Alokasi

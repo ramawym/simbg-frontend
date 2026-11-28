@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatWaktu } from '../formatWaktu'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
@@ -211,11 +212,11 @@ async function deactivate() {
         </div>
         <div>
           <dt class="font-semibold">Dibuat</dt>
-          <dd>{{ detail.createdAt }}</dd>
+          <dd>{{ formatWaktu(detail.createdAt) }}</dd>
         </div>
         <div>
           <dt class="font-semibold">Terakhir diubah</dt>
-          <dd>{{ detail.updatedAt }}</dd>
+          <dd>{{ formatWaktu(detail.updatedAt) }}</dd>
         </div>
       </dl>
       <div v-if="canManage" class="flex gap-3">
@@ -237,15 +238,15 @@ async function deactivate() {
         data-scroll-theme="dark"
       >
         <section
-          class="simbg-card w-full max-w-sm p-4 shadow-xl sm:p-6"
+          class="simbg-card w-full max-w-lg p-4 shadow-lg sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="nonaktifkan-dapur"
         >
-          <h2 id="nonaktifkan-dapur" class="font-semibold">Nonaktifkan {{ detail.namaDapur }}?</h2>
+          <h2 id="nonaktifkan-dapur" class="text-lg font-semibold text-simbg-primary">Nonaktifkan {{ detail.namaDapur }}?</h2>
           <p class="mt-2 text-sm">Dapur yang dinonaktifkan tidak dapat diaktifkan kembali.</p>
           <p v-if="actionError" role="alert" class="simbg-alert mt-3" data-tone="danger">{{ actionError }}</p>
-          <div class="mt-4 flex justify-end gap-3">
+          <div class="mt-5 flex flex-wrap justify-end gap-2 border-t border-simbg-border pt-4">
             <button
               class="simbg-button"
               data-variant="secondary"
@@ -296,8 +297,8 @@ async function deactivate() {
               <td>{{ d.namaPenanggungJawab }}</td>
               <td>{{ d.telepon }}</td>
               <td><StatusBadge :status="d.status" /></td>
-              <td>{{ d.createdAt }}</td>
-              <td>{{ d.updatedAt }}</td>
+              <td>{{ formatWaktu(d.createdAt) }}</td>
+              <td>{{ formatWaktu(d.updatedAt) }}</td>
               <td>
                 <RouterLink class="simbg-button" data-variant="secondary" :to="'/mbg3/dapur/' + d.id">
                   Detail

@@ -285,7 +285,7 @@ function reset() {
         data-scroll-theme="dark"
       >
         <section
-          class="simbg-card w-full max-w-lg p-4 shadow-xl sm:p-6"
+          class="simbg-card w-full max-w-lg p-4 shadow-lg sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="rangkuman-konfirmasi"
@@ -311,7 +311,7 @@ function reset() {
               <dd>{{ waste }}</dd>
             </div>
           </dl>
-          <div class="mt-6 flex justify-end gap-2">
+          <div class="mt-5 flex flex-wrap justify-end gap-2 border-t border-simbg-border pt-4">
             <button class="simbg-button" data-variant="secondary" @click="showReview = false">Kembali</button>
             <button class="simbg-button" :disabled="loading" @click="submit">
               {{ loading ? 'Menyimpan…' : 'Simpan Konfirmasi' }}
