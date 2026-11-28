@@ -92,7 +92,7 @@ function nonaktif(id: string) {
 
 <template>
   <section class="space-y-6">
-    <header class="flex flex-wrap items-end justify-between gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-4 border-b border-simbg-border pb-4">
       <div>
         <RouterLink v-if="idAkun" :to="{ name: 'profile-akun' }" class="simbg-button mb-3" data-variant="secondary">
           <AppIcon name="i-lucide-arrow-right" class="size-4 rotate-180" /> Kelola Akun

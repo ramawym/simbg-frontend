@@ -80,8 +80,8 @@ async function simpanPassword() {
 
 <template>
   <section class="space-y-6">
-    <h1 class="text-simbg-primary">Profil</h1>
-    <div class="simbg-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6" :aria-busy="memuat">
+    <h1 class="border-b border-simbg-border pb-4 text-simbg-primary">Profil</h1>
+    <div class="simbg-card flex border-s-4 border-bgn-gold flex-wrap items-center justify-between gap-4 p-4 sm:p-6" :aria-busy="memuat">
       <div class="flex min-w-0 items-center gap-3">
         <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-bgn-sky/50 text-simbg-primary">
           <AppIcon name="i-lucide-circle-user-round" class="size-7" />
@@ -97,7 +97,7 @@ async function simpanPassword() {
       <span>{{ errorMuat }}</span>
       <button type="button" class="simbg-button" data-variant="secondary" :disabled="menyimpanNama" @click="muat">Coba Lagi</button>
     </div>
-    <div class="grid items-start gap-5 lg:grid-cols-2">
+    <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
       <form class="simbg-card" @submit.prevent="simpanNama">
         <h2 class="simbg-card-header font-semibold text-simbg-primary">Ubah Nama</h2>
         <fieldset class="space-y-4 p-4 sm:px-6" :disabled="memuat || menyimpanNama">
