@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bgn-navy: #071e49;
+  --color-bgn-sky: #b5e0ea;
+  --color-bgn-green: #92d05d;
+  --color-bgn-gold: #d1b06c;
+}
+
+@theme inline {
+  --color-simbg-primary: var(--color-bgn-navy);
+  --color-simbg-canvas: var(--color-slate-50);
+  --color-simbg-surface: var(--color-white);
+  --color-simbg-border: var(--color-slate-200);
+  --color-simbg-text: var(--color-slate-900);
+  --color-simbg-muted: var(--color-slate-600);
+}
+
+/* Pasang pada elemen yang mengatur overflow. Gunakan data-scroll-theme="dark" pada latar gelap. */
+@utility simbg-scroll {
+  @media (pointer: fine) and (not (forced-colors: active)) {
+    --simbg-scroll-thumb: color-mix(in srgb, var(--color-bgn-navy) 50%, white);
+    --simbg-scroll-thumb-hover: color-mix(in srgb, var(--color-bgn-navy) 75%, white);
+    scrollbar-color: var(--simbg-scroll-thumb) transparent;
+    scrollbar-width: thin;
+
+    &[data-scroll-theme="dark"] {
+      --simbg-scroll-thumb: color-mix(in srgb, var(--color-bgn-sky) 65%, var(--color-bgn-navy));
+      --simbg-scroll-thumb-hover: var(--color-bgn-sky);
+    }
+
+    @supports selector(::-webkit-scrollbar) {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+
+      &::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      &::-webkit-scrollbar-track,
+      &::-webkit-scrollbar-corner {
+        background-color: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border: 2px solid transparent;
+        border-radius: 9999px;
+        background-color: var(--simbg-scroll-thumb);
+        background-clip: padding-box;
+      }
+
+      &::-webkit-scrollbar-thumb:hover,
+      &::-webkit-scrollbar-thumb:active {
+        background-color: var(--simbg-scroll-thumb-hover);
+      }
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply text-slate-700 antialiased;
+  }
+
+  main h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Kartu dan bagian halaman */
+  .simbg-card {
+    @apply overflow-hidden rounded-lg bg-simbg-surface ring ring-simbg-border;
+  }
+
+  .simbg-card-header {
+    @apply border-b border-simbg-border p-4 sm:px-6;
+  }
+
+  /* Tombol utama. Varian lain memakai data-variant. */
+  .simbg-button {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-simbg-primary px-2.5 py-1.5 text-sm font-medium text-white;
+    @apply transition-colors hover:bg-simbg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-simbg-primary;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .simbg-button[data-variant="secondary"] {
+    @apply bg-simbg-surface text-simbg-text ring ring-inset ring-simbg-border hover:bg-simbg-canvas;
+  }
+
+  .simbg-button[data-variant="ghost"] {
+    @apply bg-transparent text-simbg-text hover:bg-slate-100;
+  }
+
+  .simbg-button[data-variant="danger"] {
+    @apply bg-rose-700 text-white hover:bg-rose-800 focus-visible:outline-rose-700;
+  }
+
+  /* Form */
+  .simbg-field {
+    @apply grid gap-1.5 text-sm font-medium text-simbg-text;
+  }
+
+  .simbg-input {
+    @apply block w-full rounded-md border border-slate-300 bg-simbg-surface px-2.5 py-1.5 text-sm font-normal text-simbg-text;
+    @apply placeholder:text-slate-400 focus-visible:border-simbg-primary focus-visible:outline-1 focus-visible:outline-simbg-primary;
+    @apply disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-simbg-muted;
+  }
+
+  .simbg-input[aria-invalid="true"] {
+    @apply border-rose-500 focus-visible:border-rose-600 focus-visible:outline-rose-600;
+  }
+
+  .simbg-field-message {
+    @apply text-xs font-normal text-simbg-muted;
+  }
+
+  .simbg-field-message[data-tone="danger"] {
+    @apply text-rose-700;
+  }
+
+  /* Badge dan alert memakai warna status yang sama melalui data-tone. */
+  .simbg-badge {
+    @apply inline-flex items-center rounded-md px-2 py-1 text-xs font-medium;
+  }
+
+  .simbg-alert {
+    @apply rounded-lg px-4 py-3 text-sm;
+  }
+
+  :is(.simbg-badge, .simbg-alert) {
+    @apply bg-slate-100 text-slate-700;
+  }
+
+  :is(.simbg-badge, .simbg-alert)[data-tone="brand"] {
+    @apply bg-bgn-gold text-simbg-primary;
+  }
+
+  :is(.simbg-badge, .simbg-alert)[data-tone="success"] {
+    @apply bg-bgn-green/35 text-green-900;
+  }
+
+  :is(.simbg-badge, .simbg-alert)[data-tone="info"] {
+    @apply bg-sky-100 text-sky-800;
+  }
+
+  :is(.simbg-badge, .simbg-alert)[data-tone="warning"] {
+    @apply bg-amber-100 text-amber-900;
+  }
+
+  :is(.simbg-badge, .simbg-alert)[data-tone="danger"] {
+    @apply bg-rose-100 text-rose-900;
+  }
+
+  /* Bungkus tabel dengan .simbg-table-wrap agar bisa digulir di layar kecil. */
+  .simbg-table-wrap {
+    @apply simbg-scroll overflow-x-auto;
+  }
+
+  .simbg-table {
+    @apply w-full whitespace-nowrap text-left text-sm;
+  }
+
+  .simbg-table thead {
+    @apply border-b border-simbg-border bg-simbg-canvas text-simbg-text;
+  }
+
+  .simbg-table th {
+    @apply px-4 py-3.5 font-semibold;
+  }
+
+  .simbg-table tbody {
+    @apply divide-y divide-simbg-border text-simbg-muted;
+  }
+
+  .simbg-table tbody tr {
+    @apply hover:bg-simbg-canvas/70;
+  }
+
+  .simbg-table td {
+    @apply px-4 py-4;
+  }
+
+  .simbg-table-empty {
+    @apply h-16 text-center;
+  }
+}
