@@ -17,6 +17,8 @@ Masuk di `/login` dengan akun dari backend Profile (`VITE_PROFILE_URL`, bawaan `
 Setelah masuk, klik nama modul untuk membuka berandanya dan tombol panah untuk melihat submenu sesuai role akun.
 Profil dan menu akun ada di bagian bawah sidebar. Distribusi Porsi memakai `VITE_MBG3_API_URL` (bawaan `http://localhost:8083`).
 
+Modul MBG1 memakai sesi Profile dan tersedia di `/mbg1`. Vite meneruskan `/mbg1-api/api/dapur` ke MBG3 pada port 8083, dan rute API publik home, kelompok, bahan-baku, resep, serta menu ke MBG1 pada port 8081. Untuk mengganti alamat lokal, isi `MBG1_DAPUR_PROXY_TARGET` atau `MBG1_PROXY_TARGET` di `.env.local`. Saat deployment melalui satu domain, teruskan hanya rute publik yang sama di reverse proxy dan hapus prefiks `/mbg1-api` sebelum meneruskan request. Jika deployment sudah memiliki base URL yang bisa dijangkau browser dan CORS yang sesuai, gunakan `VITE_MBG1_API_URL` dan variabel bersama `VITE_MBG3_API_URL` saat build. Nilainya tidak perlu diakhiri `/api`.
+
 ## Design system
 
 - Palet BGN dan kelas bersama ada di `src/shared/style.css`. Pakai `simbg-card`, `simbg-button`, `simbg-field`, `simbg-input`, dan `simbg-table` untuk pola yang berulang. Bungkus tabel dengan `simbg-table-wrap` agar bisa digulir.

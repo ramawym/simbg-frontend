@@ -1,0 +1,161 @@
+@reference "../../shared/style.css";
+
+.mbg1-module {
+  .page-heading {
+    @apply mb-5 flex flex-wrap items-end justify-between gap-3;
+  }
+
+  .eyebrow {
+    @apply mb-1 text-xs font-semibold uppercase tracking-wide text-simbg-muted;
+  }
+
+  .actions,
+  .panel-heading,
+  .form-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .panel-heading {
+    @apply justify-between;
+  }
+
+  .panel-heading h2,
+  .form-section h2,
+  .detail-panel h2 {
+    @apply text-base font-semibold text-simbg-text;
+  }
+
+  .back-link,
+  .table-link,
+  .detail-grid a {
+    @apply font-medium text-simbg-primary underline-offset-4 hover:underline;
+  }
+
+  .back-link {
+    @apply mb-3 inline-block text-sm;
+  }
+
+  .filters,
+  .stat-filters {
+    @apply flex flex-wrap items-end gap-3 p-4;
+  }
+
+  .filters .simbg-field,
+  .stat-filters .simbg-field {
+    @apply min-w-32 flex-1 sm:flex-none;
+  }
+
+  .form-panel,
+  .detail-panel {
+    @apply mb-4 p-4 sm:p-6;
+  }
+
+  .form-section + .form-section {
+    @apply mt-6 border-t border-simbg-border pt-5;
+  }
+
+  .form-section > p,
+  .description {
+    @apply mb-3 text-sm text-simbg-muted;
+  }
+
+  .form-grid,
+  .detail-grid {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .form-grid > .span-two,
+  .form-grid > .total-panel {
+    @apply sm:col-span-2;
+  }
+
+  .form-actions {
+    @apply mt-5 justify-end;
+  }
+
+  .detail-grid dt {
+    @apply text-sm text-simbg-muted;
+  }
+
+  .detail-grid dd {
+    @apply font-medium text-simbg-text;
+  }
+
+  .info,
+  .error {
+    @apply my-3;
+  }
+
+  .muted,
+  .empty,
+  .field-label {
+    @apply text-sm text-simbg-muted;
+  }
+
+  .mono {
+    @apply font-mono text-xs;
+  }
+
+  .text-danger {
+    @apply font-medium text-rose-700;
+  }
+
+  .quantity-input {
+    @apply min-w-24;
+  }
+
+  .ingredient-picker {
+    @apply mb-3 flex flex-wrap items-end gap-2;
+  }
+
+  .ingredient-picker .simbg-field {
+    @apply min-w-48 flex-1;
+  }
+
+  .target-panel,
+  .total-panel {
+    @apply my-4 rounded-md border border-simbg-border bg-simbg-canvas p-3;
+  }
+
+  .total-panel,
+  .target-values,
+  .nutrition-grid,
+  .radio-group,
+  .steps {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-2;
+  }
+
+  .target-panel strong,
+  .total-panel strong,
+  .nutrition-grid strong {
+    @apply font-semibold text-simbg-text;
+  }
+
+  .radio-group label {
+    @apply inline-flex items-center;
+  }
+
+  .steps {
+    @apply mb-4 text-sm font-medium text-simbg-muted;
+  }
+
+  .chart-container {
+    @apply relative h-80 w-full;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 grid place-items-center bg-slate-950/45 p-4;
+  }
+
+  .modal {
+    @apply w-full max-w-md rounded-lg bg-simbg-surface p-5 shadow-xl;
+  }
+
+  .modal h2 {
+    @apply text-lg font-semibold text-simbg-text;
+  }
+
+  .dt-container .dt-layout-row:not(.dt-layout-table) {
+    @apply flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm;
+  }
+}
