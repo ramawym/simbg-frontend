@@ -20,7 +20,7 @@ export interface FrontendModule {
 
 export function ruteMenu(
   menu: readonly ModuleMenuItem[],
-  pages: Record<string, { name?: string; component: AsyncComponentLoader }> = {},
+  pages: Record<string, { name?: string; component: AsyncComponentLoader; props?: Record<string, unknown> }> = {},
 ): RouteRecordRaw[] {
   const rolesModul = [...new Set(menu.flatMap((item) => item.roles))]
 
@@ -40,7 +40,7 @@ export function ruteMenu(
       path,
       name: page?.name,
       component: page?.component ?? (() => import('./ModulePlaceholderView.vue')),
-      props: page ? undefined : { title: label },
+      props: page?.props ?? (page ? undefined : { title: label }),
       meta: { roles },
     }
   })
