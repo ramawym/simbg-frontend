@@ -1,13 +1,26 @@
 const BACKEND_ORIGIN = process.env.MBG4_BACKEND_URL || 'http://98.82.216.213:8084'
 
 export default async function handler(req, res) {
+  // The browser talks to this function on the same Vercel origin. Finish the
+  // preflight here instead of forwarding it to Spring, where the proxy's
+  // Origin header can be rejected by the backend CORS filter.
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*')
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || 'Authorization,Content-Type')
+    res.setHeader('Access-Control-Max-Age', '600')
+    res.end()
+    return
+  }
+
   const path = Array.isArray(req.query.path) ? req.query.path.join('/') : (req.query.path || '')
   const query = new URL(req.url, `https://${req.headers.host}`).search
   const target = `${BACKEND_ORIGIN.replace(/\/$/, '')}/${path}${query}`
 
   const headers = new Headers()
   for (const [name, value] of Object.entries(req.headers)) {
-    if (value && !['host', 'connection', 'content-length'].includes(name.toLowerCase())) {
+    if (value && !['host', 'connection', 'content-length', 'origin', 'referer'].includes(name.toLowerCase())) {
       headers.set(name, Array.isArray(value) ? value.join(',') : value)
     }
   }

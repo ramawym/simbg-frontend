@@ -1,9 +1,15 @@
 import axios, { type AxiosResponse, AxiosError } from 'axios'
 
 const configuredBaseUrl = String(import.meta.env.VITE_MBG4_API_URL || '').trim().replace(/\/$/, '')
-const baseURL = configuredBaseUrl
-  ? (configuredBaseUrl.endsWith('/api') ? configuredBaseUrl : `${configuredBaseUrl}/api`)
-  : '/api'
+const normalizedConfiguredBaseUrl = configuredBaseUrl === '/backend/mbg4'
+  ? '/api/backend/mbg4'
+  : configuredBaseUrl
+const relativeProxyBase = normalizedConfiguredBaseUrl && !/^[a-z][a-z\d+.-]*:\/\//i.test(normalizedConfiguredBaseUrl)
+  ? normalizedConfiguredBaseUrl
+  : '/api/backend/mbg4'
+const baseURL = relativeProxyBase
+  ? (relativeProxyBase.endsWith('/api') ? relativeProxyBase : `${relativeProxyBase}/api`)
+  : '/api/backend/mbg4/api'
 
 const api = axios.create({
   baseURL,
