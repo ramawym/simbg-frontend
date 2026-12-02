@@ -14,6 +14,8 @@ npm run dev
 Buka http://localhost:5173. Jalankan `npm run build` untuk memeriksa tipe dan menghasilkan build di `dist/`.
 
 Masuk di `/login` dengan akun dari backend Profile (`VITE_PROFILE_URL`, bawaan `http://localhost:8080`).
+
+Modul MBG4 mengakses backend melalui `/mbg4-api`: Vite meneruskannya ke `http://localhost:8084` (dapat diubah dengan `MBG4_PROXY_TARGET`), sedangkan Vercel memakai rewrite di `vercel.json`. Jika tersedia endpoint backend HTTPS langsung, `VITE_MBG4_API_URL` dapat diisi saat build; jangan gunakan URL HTTP langsung pada frontend HTTPS.
 Setelah masuk, klik nama modul untuk membuka berandanya dan tombol panah untuk melihat submenu sesuai role akun.
 Profil dan menu akun ada di bagian bawah sidebar. Distribusi Porsi memakai `VITE_MBG3_API_URL` (bawaan `http://localhost:8083`).
 
