@@ -1,3 +1,5 @@
+import { bacaToken } from '../../../shared/session';
+
 export interface JwtUserPayload {
   sub: string;
   username: string;
@@ -6,10 +8,7 @@ export interface JwtUserPayload {
 }
 
 export function getActiveToken(): string | null {
-  const storedToken = localStorage.getItem('access_token');
-  if (storedToken) return storedToken;
-
-  return null;
+  return bacaToken();
 }
 
 export function getCurrentUserFromJwt(): JwtUserPayload | null {

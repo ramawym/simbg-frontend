@@ -1,7 +1,7 @@
 import { buatClientApi, pesanLayanan } from '../../../shared/apiClient'
 import { bacaToken, masukSesi, roles, simpanAkun, type AkunSesi, type Role } from '../../../shared/session'
 
-const profileUrl = import.meta.env.VITE_PROFILE_URL || 'http://localhost:8080'
+const profileUrl = import.meta.env.MODE === 'vercel' ? '/backend/profile' : (import.meta.env.VITE_PROFILE_URL || 'http://localhost:8080')
 const request = buatClientApi(profileUrl, 'Profile')
 
 export interface AkunTerdaftar extends Omit<AkunSesi, 'role'> {

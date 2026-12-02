@@ -1,7 +1,7 @@
 import axios, { type AxiosResponse, AxiosError } from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.MODE === 'vercel' ? '/backend/mbg4/api' : '/api',
   headers: { 'Content-Type': 'application/json' }
 })
 

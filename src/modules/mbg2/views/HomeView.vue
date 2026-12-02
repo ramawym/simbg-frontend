@@ -92,7 +92,7 @@ onMounted(loadHomeInfo)
 </template>
 
 <style scoped>
-@reference "../../assets/main.css";
+@reference "../assets/main.css";
 
 .detail-button {
     @apply mt-2 bg-slate-600 hover:bg-slate-800 text-white px-3 py-1 rounded text-sm transition;

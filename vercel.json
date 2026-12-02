@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build -- --mode vercel",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/backend/profile/api/:path*",
+      "destination": "https://100.60.120.24/profile-api/api/:path*"
+    },
+    {
+      "source": "/backend/mbg1/api/:path*",
+      "destination": "https://100.60.120.24/api/:path*"
+    },
+    {
+      "source": "/backend/mbg2/api/:path*",
+      "destination": "http://54.243.42.102:8082/api/:path*"
+    },
+    {
+      "source": "/backend/mbg3/api/:path*",
+      "destination": "http://52.71.31.77:8083/api/:path*"
+    },
+    {
+      "source": "/backend/mbg4/api/:path*",
+      "destination": "http://98.82.216.213:8084/api/:path*"
+    },
+    {
+      "source": "/backend/mbg5/api/:path*",
+      "destination": "http://100.50.6.41:8085/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
