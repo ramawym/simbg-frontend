@@ -6,8 +6,13 @@ export default async function handler(req, res) {
   // Origin header can be rejected by the backend CORS filter.
   if (req.method === 'OPTIONS') {
     res.statusCode = 204
-    res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*')
-    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
+    const requestOrigin = req.headers.origin
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin || '*')
+    if (requestOrigin) {
+      res.setHeader('Access-Control-Allow-Credentials', 'true')
+      res.setHeader('Vary', 'Origin')
+    }
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS')
     res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || 'Authorization,Content-Type')
     res.setHeader('Access-Control-Max-Age', '600')
     res.end()
@@ -15,7 +20,7 @@ export default async function handler(req, res) {
   }
 
   const path = Array.isArray(req.query.path) ? req.query.path.join('/') : (req.query.path || '')
-  const query = new URL(req.url, `https://${req.headers.host}`).search
+  const query = new URL(req.url, 'http://localhost').search
   const target = `${BACKEND_ORIGIN.replace(/\/$/, '')}/${path}${query}`
 
   const headers = new Headers()
