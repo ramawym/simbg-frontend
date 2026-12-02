@@ -1,7 +1,12 @@
 import axios, { type AxiosResponse, AxiosError } from 'axios'
 
+const configuredBaseUrl = String(import.meta.env.VITE_MBG4_API_URL || '').trim().replace(/\/$/, '')
+const baseURL = configuredBaseUrl
+  ? (configuredBaseUrl.endsWith('/api') ? configuredBaseUrl : `${configuredBaseUrl}/api`)
+  : '/mbg4-api/api'
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   headers: { 'Content-Type': 'application/json' }
 })
 

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/mbg4-api/:path*", "destination": "http://98.82.216.213:8084/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

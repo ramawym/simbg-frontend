@@ -14,6 +14,10 @@ const icons = Object.fromEntries(
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
   const proxy = {
+    '^/mbg4-api(?:/|$)': {
+      target: env.MBG4_PROXY_TARGET || 'http://localhost:8084',
+      rewrite: (path: string) => path.replace(/^\/mbg4-api/, ''),
+    },
     '^/mbg1-api/api/dapur(?:[?]|$)': {
       target: env.MBG1_DAPUR_PROXY_TARGET || 'http://localhost:8083',
       rewrite: (path: string) => path.replace(/^\/mbg1-api/, ''),
