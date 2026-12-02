@@ -14,6 +14,11 @@ const icons = Object.fromEntries(
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
   const proxy = {
+    '^/backend/mbg4(?:/|$)': {
+      target: env.MBG4_PROXY_TARGET || 'http://localhost:8084',
+      changeOrigin: true,
+      rewrite: (path: string) => path.replace(/^\/backend\/mbg4/, ''),
+    },
     '^/api(?:/|$)': {
       target: env.MBG4_PROXY_TARGET || 'http://localhost:8084',
       changeOrigin: true,
