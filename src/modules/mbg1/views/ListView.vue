@@ -10,11 +10,16 @@ import { akunSesi } from '../../../shared/session'
 import DataGrid from '../components/DataGrid.vue'
 
 const props = defineProps<{ kind: Kind }>()
-const createButtonRole: Record<Kind, string> = {
+const createButtonRole: Record<Exclude<Kind, 'menu'>, string> = {
   'bahan-baku': 'PETUGAS_SPPG',
   resep: 'AHLI_GIZI',
-  menu: 'AHLI_GIZI',
 }
+const canCreate = computed(() => {
+  const role = akunSesi.value?.role
+  return props.kind === 'menu'
+    ? canAccess(role, 'writeMenu')
+    : role === createButtonRole[props.kind]
+})
 type Row = Bahan & Resep & Menu
 const rows = ref<Row[]>([])
 const groups = ref<Kelompok[]>([])
@@ -189,7 +194,7 @@ onMounted(load)
         to="/mbg1/statistik"
         >Statistik</RouterLink
       ><RouterLink
-        v-if="akunSesi?.role === createButtonRole[kind]"
+        v-if="canCreate"
         class="simbg-button"
         :to="`${halamanEntitas(kind)}/create`"
         >+ Tambah
