@@ -1,18 +1,7 @@
 import axios, { type AxiosResponse, AxiosError } from 'axios'
 
-const configuredBaseUrl = String(import.meta.env.VITE_MBG4_API_URL || '').trim().replace(/\/$/, '')
-const normalizedConfiguredBaseUrl = configuredBaseUrl === '/backend/mbg4'
-  ? '/api/backend/mbg4'
-  : configuredBaseUrl
-const relativeProxyBase = normalizedConfiguredBaseUrl && !/^[a-z][a-z\d+.-]*:\/\//i.test(normalizedConfiguredBaseUrl)
-  ? normalizedConfiguredBaseUrl
-  : '/api/backend/mbg4'
-const baseURL = relativeProxyBase
-  ? (relativeProxyBase.endsWith('/api') ? relativeProxyBase : `${relativeProxyBase}/api`)
-  : '/api/backend/mbg4/api'
-
 const api = axios.create({
-  baseURL,
+  baseURL: import.meta.env.MODE === 'vercel' ? '/backend/mbg4/api' : '/api',
   headers: { 'Content-Type': 'application/json' }
 })
 
@@ -26,7 +15,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const requestUrl = error.config?.url || ''
-    const isPublicAuthRequest = requestUrl.endsWith('/auth/login')
+    const isPublicAuthRequest = requestUrl.endsWith('/auth/login') || requestUrl.endsWith('/auth/register')
     if (error.response?.status === 401 && !isPublicAuthRequest) {
       sessionStorage.removeItem('token')
       sessionStorage.removeItem('akun')

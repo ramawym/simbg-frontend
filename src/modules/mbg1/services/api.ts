@@ -3,8 +3,8 @@ import { buatClientApi } from '../../../shared/apiClient'
 
 export { ApiError } from '../../../shared/apiClient'
 
-const request = buatClientApi(import.meta.env.VITE_MBG1_API_URL || '/mbg1-api', 'MBG1')
-const requestDapur = buatClientApi(import.meta.env.VITE_MBG3_API_URL || '/mbg1-api', 'MBG3')
+const request = buatClientApi(import.meta.env.MODE === 'vercel' ? '/backend/mbg1' : (import.meta.env.VITE_MBG1_API_URL || '/mbg1-api'), 'MBG1')
+const requestDapur = buatClientApi(import.meta.env.MODE === 'vercel' ? '/backend/mbg3' : (import.meta.env.VITE_MBG3_API_URL || '/mbg1-api'), 'MBG3')
 
 export function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   if (path === '/dapur') return requestDapur<T>('/api/dapur', method, body)

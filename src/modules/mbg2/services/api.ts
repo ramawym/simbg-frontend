@@ -10,7 +10,7 @@ export interface ApiResponse<T> {
 }
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_MBG2_API_URL,
+    baseURL: import.meta.env.MODE === 'vercel' ? '/backend/mbg2/api' : import.meta.env.VITE_MBG2_API_URL,
     headers: {
         'Content-Type': 'application/json'
     },
