@@ -12,11 +12,6 @@ export const dashboardService = {
   get: async <T = any>(): Promise<T> => unwrap<T>(await api.get('/beranda'))
 }
 
-export const loginService = {
-  login: async (username: string, password: string): Promise<{ token: string; role?: string }> =>
-    unwrap(await api.post('/auth/login', { username, password }))
-}
-
 export const profilService = {
   updateNama: async <T = AuthUser>(nama: string): Promise<T> => unwrap<T>(await api.put('/auth/profil', { nama })),
   updatePassword: async (passwordLama: string, passwordBaru: string): Promise<void> =>
@@ -86,7 +81,6 @@ export const pemakaianService = {
 export const akunService = {
   list: async <T = any>(): Promise<T[]> => unwrap<T[]>(await api.get('/akun')),
   detail: async <T = any>(id: string): Promise<T> => unwrap<T>(await api.get(`/akun/${id}`)),
-  register: async <T = any>(payload: { username: string; password: string; nama: string; role: string; dapurId?: string }): Promise<T> => unwrap<T>(await api.post('/auth/register', payload)),
   update: async <T = any>(id: string, payload: { nama: string; role: string }): Promise<T> => unwrap<T>(await api.put(`/akun/${id}`, payload)),
   deactivate: async <T = any>(id: string): Promise<T> => unwrap<T>(await api.delete(`/akun/${id}`))
 }

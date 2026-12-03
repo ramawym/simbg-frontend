@@ -102,7 +102,6 @@ const isAdmin = computed(() => currentUser?.role === 'ADMIN')
 const canEditMinimum = computed(() => ['ADMIN', 'KEPALA_SPPG'].includes(currentUser?.role ?? ''))
 const categories = computed(() => [...new Set(rows.value.map((row) => row.kategori).filter(Boolean))].sort())
 const columnCount = computed(() => props.type === 'dapur' ? 4 : canEditMinimum.value ? 7 : 6)
-const sourceLabel = computed(() => import.meta.env.VITE_REFERENCE_SOURCE || 'API SIMBG (fallback mock jika layanan belum aktif)')
 const filteredRows = computed(() => rows.value.filter((row) => {
   const text = `${row.id} ${row.nama} ${row.lokasi ?? ''} ${row.kategori ?? ''}`.toLowerCase()
   return !query.value || text.includes(query.value.toLowerCase())

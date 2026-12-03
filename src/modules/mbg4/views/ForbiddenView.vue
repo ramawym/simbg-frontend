@@ -10,7 +10,7 @@ const backToHome = () => {
   const user = authService.currentUser()
   if (user?.role === 'OPERATOR_SEKOLAH') {
     authService.logout()
-    router.replace('/mbg4/login')
+    router.replace('/login')
     return
   }
   if (user?.role === 'AHLI_GIZI') {
@@ -22,7 +22,7 @@ const backToHome = () => {
     return
   }
   authService.logout()
-  router.replace('/mbg4/login')
+  router.replace('/login')
 }
 </script>
 <style scoped>.forbidden-page{display:grid;min-height:100vh;place-items:center;padding:24px;background:#f5f7fb}.forbidden-card{max-width:460px;padding:48px;border:1px solid #edf0f5;border-radius:18px;background:#fff;box-shadow:0 13px 30px rgba(23,45,80,.05);text-align:center}.forbidden-code{margin:0;color:#2869e8;font-size:56px;font-weight:850;line-height:1}.forbidden-card h1{margin:16px 0 10px;color:#27364f;font-size:24px}.forbidden-card>p:last-of-type{margin:0 0 28px;color:#7d899b;line-height:1.6}</style>
