@@ -80,8 +80,6 @@ const buildDataTables = async () => {
             alergiDt = null
         }
         alergiDt = new DataTable(allergyTableElement, {
-            searchable: false,
-            sortable: false,
             perPage: 10,
             perPageSelect: [5, 10, 25, 50],
             labels: {
