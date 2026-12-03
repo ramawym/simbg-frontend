@@ -26,7 +26,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const requestUrl = error.config?.url || ''
-    const isPublicAuthRequest = requestUrl.endsWith('/auth/login') || requestUrl.endsWith('/auth/register')
+    const isPublicAuthRequest = requestUrl.endsWith('/auth/login')
     if (error.response?.status === 401 && !isPublicAuthRequest) {
       sessionStorage.removeItem('token')
       sessionStorage.removeItem('akun')
