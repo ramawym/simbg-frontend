@@ -101,7 +101,7 @@
         </div>
 
         <div class="form-actions">
-          <router-link to="/mbg4/pemakaian-bahan" class="button button-secondary">Batal</router-link>
+          <router-link to="/pemakaian-bahan" class="button button-secondary">Batal</router-link>
           <button class="button button-primary" :disabled="saving || !form.menuSiklusId">
             {{ saving ? 'Menyimpan…' : 'Simpan Draft' }}
           </button>
@@ -189,7 +189,7 @@ const save = async () => {
       tanggalProduksi: form.tanggal,
       dapurId: isAdmin ? form.dapurId : undefined,
     })
-    await router.replace(`/mbg4/pemakaian-bahan/${result.id}`)
+    await router.replace(`/pemakaian-bahan/${result.id}`)
   } catch (err) {
     error.value = apiError(err)
   } finally {
