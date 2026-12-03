@@ -1,6 +1,6 @@
 import { buatClientApi } from '../../../shared/apiClient'
 
-const MBG5_BASE_URL = (
+const MBG5_BASE_URL = import.meta.env.MODE === 'vercel' ? '/backend/mbg5' : (
   import.meta.env.VITE_MBG5_API_URL ||
   import.meta.env.VITE_API_BASE_URL ||
   'http://localhost:8085'
