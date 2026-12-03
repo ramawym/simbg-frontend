@@ -38,6 +38,21 @@
           </select>
         </div>
 
+        <div v-if="sekolahOptions.length > 0" class="form-group">
+          <label class="field-label" for="sekolah">Sekolah</label>
+          <select
+            id="sekolah"
+            v-model="selectedSekolahId"
+            class="field-control"
+            @change="onSekolahChange"
+          >
+            <option value="">Semua Sekolah</option>
+            <option v-for="s in sekolahOptions" :key="s.sekolahId" :value="s.sekolahId">
+              {{ s.namaSekolah }}
+            </option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label class="field-label" for="menu">Menu Tersedia <span class="required">*</span></label>
           <div v-if="menuLoading" class="loading-inline">⏳ Memuat menu tersedia…</div>
@@ -50,10 +65,13 @@
             @change="onMenuChange"
           >
             <option value="">Pilih menu…</option>
-            <option v-for="m in menus" :key="m.menuSiklusId" :value="m.menuSiklusId">
-              {{ m.namaMenu }} — {{ m.namaSekolah }}
+            <option v-for="m in filteredMenus" :key="m.menuSiklusId" :value="m.menuSiklusId">
+              {{ m.namaMenu }} — {{ m.namaSekolah || m.sekolahId }}
             </option>
           </select>
+          <p v-if="!menuLoading && form.tanggal && form.dapurId && menus.length === 0 && !error" class="field-hint">
+            Tidak ada menu siklus berstatus DISETUJUI untuk dapur dan tanggal ini.
+          </p>
         </div>
 
         <div v-if="selectedMenu" class="menu-info-card">
@@ -103,7 +121,7 @@ import { authService, dapurService, pemakaianService } from '../services/simbgSe
 const router = useRouter()
 const user = authService.currentUser()
 const isAdmin = user?.role === 'ADMIN'
-const today = new Date().toISOString().slice(0, 10)
+const today = new Date().toLocaleDateString('en-CA')
 
 const form = reactive({
   tanggal: today,
@@ -113,14 +131,33 @@ const form = reactive({
 })
 
 const menus = ref<any[]>([])
+const selectedSekolahId = ref('')
 const dapurList = ref<any[]>([])
 const error = ref('')
 const menuLoading = ref(false)
 const saving = ref(false)
 
+const sekolahOptions = computed(() => {
+  const map = new Map<string, string>()
+  for (const m of menus.value) {
+    if (m.sekolahId) map.set(m.sekolahId, m.namaSekolah || m.sekolahId)
+  }
+  return Array.from(map.entries()).map(([sekolahId, namaSekolah]) => ({ sekolahId, namaSekolah }))
+})
+const filteredMenus = computed(() =>
+  selectedSekolahId.value ? menus.value.filter(m => m.sekolahId === selectedSekolahId.value) : menus.value
+)
 const selectedMenu = computed(() => menus.value.find(m => m.menuSiklusId === form.menuSiklusId))
 
+const onSekolahChange = () => {
+  if (form.menuSiklusId && !filteredMenus.value.some(m => m.menuSiklusId === form.menuSiklusId)) {
+    form.menuSiklusId = ''
+    form.jumlahPorsi = 0
+  }
+}
+
 const onTanggalOrDapurChange = async () => {
+  selectedSekolahId.value = ''
   form.menuSiklusId = ''
   form.jumlahPorsi = 0
   if (!form.tanggal || !form.dapurId) return
